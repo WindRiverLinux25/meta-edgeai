@@ -5,7 +5,8 @@ HOMEPAGE = "https://github.com/TexasInstruments/ti-gpio-cpp"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://${S}/LICENSE.txt;md5=4a6102d7daa29b70c1abe088c13a0cde"
 
-SRC_URI = "git://github.com/TexasInstruments/ti-gpio-cpp.git;protocol=https;branch=master"
+SRC_URI = "git://github.com/TexasInstruments/ti-gpio-cpp.git;protocol=https;branch=master \
+file://0001-ti-gpio-cpp-cmake-remove-the-CMAKE_INSTALL_LIBDIR-se.patch"
 SRCREV = "c0ac0c26b783ed697f92e98e0ea516c64c012426"
 
 S = "${WORKDIR}/git"
