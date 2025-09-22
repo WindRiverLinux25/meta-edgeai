@@ -1,4 +1,4 @@
-From e27359f9ffcdb4026c7d766f306c862e0be08c09 Mon Sep 17 00:00:00 2001
+From 6344ffcf4ae754949b43827e56748a55871b4ca9 Mon Sep 17 00:00:00 2001
 From: Xulin Sun <xulin.sun@windriver.com>
 Date: Sat, 31 Aug 2024 09:59:40 +0000
 Subject: [PATCH] makefile_linux_arm: replace 'usr/lib' with variable
@@ -15,10 +15,10 @@ Signed-off-by: Xulin Sun <xulin.sun@windriver.com>
  1 file changed, 8 insertions(+), 8 deletions(-)
 
 diff --git a/makerules/makefile_linux_arm.mak b/makerules/makefile_linux_arm.mak
-index 8360e67..5d83587 100644
+index 0a7ca7e..4a6db8e 100644
 --- a/makerules/makefile_linux_arm.mak
 +++ b/makerules/makefile_linux_arm.mak
-@@ -33,15 +33,15 @@ ifeq ($(YOCTO_STAGE),)
+@@ -37,15 +37,15 @@ ifeq ($(YOCTO_STAGE),)
  	install -m 775 -d $(LINUX_BOOTFS_STAGE_PATH)
  	if [ -f $(LINUX_FS_BOOT_PATH)/version ]; then cp -rf $(LINUX_FS_BOOT_PATH)/* $(LINUX_BOOTFS_STAGE_PATH)/; fi
  endif
@@ -37,7 +37,7 @@ index 8360e67..5d83587 100644
  	cp $(VISION_APPS_PATH)/apps/basic_demos/app_linux_fs_files/vision_apps_init.sh $(LINUX_FS_STAGE_PATH)/opt/vision_apps/.
  	cp -r $(VISION_APPS_PATH)/apps/basic_demos/app_linux_fs_files/vision_apps_all/* $(LINUX_FS_STAGE_PATH)/opt/vision_apps/.
  ifeq ($(YOCTO_STAGE),)
-@@ -57,9 +57,9 @@ endif
+@@ -61,9 +61,9 @@ endif
  
  ifeq ($(BUILD_ENABLE_TIDL_RT),yes)
  	#Copying OSRT components
@@ -50,7 +50,7 @@ index 8360e67..5d83587 100644
  	cp $(TIDL_PATH)/arm-tidl/rt/out/$(TARGET_SOC)/$(MPU_CPU)/LINUX/$(LINUX_APP_PROFILE)/*.out     $(LINUX_FS_STAGE_PATH)/opt/tidl_test/
  endif
  
-@@ -328,7 +328,7 @@ define CLEAN_COPY_FROM_STAGE_FAST =
+@@ -367,7 +367,7 @@ define CLEAN_COPY_FROM_STAGE_FAST =
  	cp -r $(LINUX_FS_STAGE_PATH)/usr/lib/firmware/$(LINUX_FIRMWARE_PREFIX)-*-fw $(1)/usr/lib/firmware/.
  	cp -r $(LINUX_FS_STAGE_PATH)/usr/lib/firmware/$(FIRMWARE_SUBFOLDER) $(1)/usr/lib/firmware/.
  	cp -r $(LINUX_FS_STAGE_PATH)/opt/vision_apps/* $(1)/opt/vision_apps/.
@@ -59,7 +59,7 @@ index 8360e67..5d83587 100644
  	sync
  endef
  
-@@ -404,7 +404,7 @@ linux_host_libs_includes:
+@@ -440,7 +440,7 @@ linux_host_libs_includes:
  		BUILD_CPU_MPU1=yes BUILD_CPU_MCU1_0=no BUILD_CPU_MCU2_0=no BUILD_CPU_MCU2_1=no \
  		BUILD_CPU_MCU3_0=no BUILD_CPU_MCU3_1=no BUILD_CPU_C6x_1=no BUILD_CPU_C6x_2=no \
  		BUILD_CPU_C7x_1=no $(MAKE) linux_fs_install
@@ -67,7 +67,7 @@ index 8360e67..5d83587 100644
 +	rm -Rf $(LINUX_FS_STAGE_PATH)/${libdir} $(LINUX_FS_STAGE_PATH)/opt
  
  linux_fs_install: linux_fs_stage
- 	$(call CLEAN_COPY_FROM_STAGE,$(LINUX_FS_PATH))
+ ifneq ($(SOC),am62a)
 -- 
-2.44.1
+2.49.0
 
