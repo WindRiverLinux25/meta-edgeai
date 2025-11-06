@@ -7,7 +7,7 @@ Remove the CMAKE_INSTALL_LIBDIR setting, and depend on the system's
 CMAKE_INSTALL_LIBDIR value, since the default CMAKE_INSTALL_LIBDIR
 for WRLinux is 'lib64', and when multilib is disabled, it is 'lib'.
 
-(LOCAL REV: NOT UPSTREAM) - Wrlinux specific
+Upstream-Status: Inappropriate [Wrlinux specific]
 
 Signed-off-by: Xulin Sun <xulin.sun@windriver.com>
 ---

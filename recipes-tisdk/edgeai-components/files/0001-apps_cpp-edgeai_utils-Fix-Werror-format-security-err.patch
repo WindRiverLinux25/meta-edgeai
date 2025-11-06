@@ -9,7 +9,7 @@ apps_cpp/common/src/edgeai_utils.cpp:276:17: error: format not a string literal 
 |   276 |         mvprintw(row++, 1, border.c_str());
 |       |         ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Upstream-Status: pending
+Upstream-Status: Pending
 
 Signed-off-by: Xulin Sun <xulin.sun@windriver.com>
 ---
