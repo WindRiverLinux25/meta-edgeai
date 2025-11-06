@@ -8,7 +8,8 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=4309553a9d3611cdf7a78bd169ec583c"
 PV = "1.0.0"
 BRANCH = "main"
 SRC_URI = "git://git.ti.com/git/edgeai/edgeai-dl-inferer.git;protocol=https;branch=${BRANCH} \
-file://0001-edgeai-dl-inferer-cmake-remove-the-hardcode-lib-sett.patch"
+file://0001-edgeai-dl-inferer-cmake-remove-the-hardcode-lib-sett.patch \
+file://0002-edgeai-dl-inferer-cmake-Change-the-python-version-to.patch"
 SRCREV = "f1592e41f8f859fc345865fa4e15efb85d06d3ec"
 
 PLAT_SOC = ""

@@ -1,0 +1,56 @@
+From b664164af309e8daf8b655e120988048975b6c3f Mon Sep 17 00:00:00 2001
+From: Xulin Sun <xulin.sun@windriver.com>
+Date: Tue, 4 Nov 2025 04:20:08 +0000
+Subject: [PATCH] edgeai-dl-inferer: cmake: Change the python version to 3.13
+
+Python 3.12 is not compatible with WRLinux LTS25.
+WRLinux LTS25 uses Python version 3.13, so this change matches
+the Python version to 3.13 used by WRLinux.
+
+This will fix below building issue:
+dl_inferer/include/ti_dlr_inferer.h:70:10: fatal error: dlr.h: No such file or directory
+|    70 | #include <dlr.h>
+|       |          ^~~~~~~
+| compilation terminated.
+
+Upstream-Status: Inappropriate [Wrlinux specific]
+
+Signed-off-by: Xulin Sun <xulin.sun@windriver.com>
+---
+ cmake/common.cmake | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/cmake/common.cmake b/cmake/common.cmake
+index 9525109..031c739 100644
+--- a/cmake/common.cmake
++++ b/cmake/common.cmake
+@@ -109,7 +109,7 @@ link_directories(${TARGET_FS}/usr/${CMAKE_INSTALL_LIBDIR}/aarch64-linux-gnu
+ 
+ if(USE_DLR_RT)
+ link_directories(${TARGET_FS}/usr//local/dlr)
+-link_directories(${TARGET_FS}/usr/${CMAKE_INSTALL_LIBDIR}/python3.12/site-packages/dlr)
++link_directories(${TARGET_FS}/usr/${CMAKE_INSTALL_LIBDIR}/python3.13/site-packages/dlr)
+ endif()
+ 
+ if(USE_TENSORFLOW_RT)
+@@ -154,7 +154,7 @@ include_directories(${PROJECT_SOURCE_DIR}
+ 
+ if(USE_DLR_RT)
+ include_directories(${TARGET_FS}/usr/include/neo-ai-dlr/include)
+-include_directories(${TARGET_FS}/usr/${CMAKE_INSTALL_LIBDIR}/python3.12/site-packages/dlr/include/)
++include_directories(${TARGET_FS}/usr/${CMAKE_INSTALL_LIBDIR}/python3.13/site-packages/dlr/include/)
+ endif()
+ 
+ if(USE_TENSORFLOW_RT)
+@@ -337,7 +337,7 @@ function(install_python_module module_name)
+     FILE(GLOB MODULE ${CMAKE_CURRENT_SOURCE_DIR}/${module_name}.py)
+ 
+     set(PYTHON_MAJOR_VERSION "3")
+-    set(PYTHON_MINOR_VERSION "12")
++    set(PYTHON_MINOR_VERSION "13")
+     set(CMAKE_INSTALL_PYTHON_LIBDIR ${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_LIBDIR}/python${PYTHON_MAJOR_VERSION}.${PYTHON_MINOR_VERSION}/site-packages)
+ 
+     install(FILES ${MODULE} DESTINATION ${CMAKE_INSTALL_PYTHON_LIBDIR})
+-- 
+2.49.1
+
